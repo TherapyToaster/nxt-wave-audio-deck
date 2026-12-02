@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>NXT Wave Audio Deck</title>
+<link rel="stylesheet" href="deck.css"></head>
+<body>
+<header class="top">
+  <img src="brand-logo.svg" alt="" width="26" height="26">
+  <strong>NXT Wave Audio Deck</strong><span class="badge" id="plan-badge">Free</span>
+  <button class="icon" id="minimize" title="Minimize deck (playback continues)" aria-label="Minimize deck">−</button>
+</header>
+
+<section class="strip" aria-label="Mixer">
+  <div class="meters">
+    <label>Mic <meter id="m-mic" min="0" max="1" value="0"></meter></label>
+    <label>Music <meter id="m-music" min="0" max="1" value="0"></meter></label>
+    <label>Out <meter id="m-out" min="0" max="1" value="0"></meter></label>
+  </div>
+  <div class="row">
+    <select id="mode" aria-label="Routing">
+      <option value="both">Mic + music</option><option value="mic">Mic only</option><option value="music">Music only</option>
+    </select>
+    <button id="kill" class="danger">MUTE ALL</button>
+  </div>
+  <div class="sliders">
+    <label>Mic <input type="range" id="s-mic" min="0" max="1.5" step="0.01"></label>
+    <label>Music <input type="range" id="s-music" min="0" max="1.5" step="0.01"></label>
+    <label>Pads <input type="range" id="s-effects" min="0" max="1.5" step="0.01"></label>
+    <label>Master <input type="range" id="s-master" min="0" max="1.5" step="0.01"></label>
+  </div>
+</section>
+
+<section class="transport" aria-label="Playback">
+  <div class="now"><span id="now-name">Nothing loaded</span><span id="now-time">0:00 / 0:00</span></div>
+  <input type="range" id="seek" min="0" max="1" step="0.1" value="0" aria-label="Seek" disabled>
+  <div class="row">
+    <button id="play" title="Play / pause">▶ Play</button>
+    <button id="stop">■ Stop</button>
+    <button id="loop" aria-pressed="false">⟲ Loop</button>
+    <button id="fade">Fade</button>
+    <input type="number" id="fade-seconds" min="1" max="30" value="5" aria-label="Fade seconds" class="num">
+    <button id="next" title="Next in queue">⏭</button>
+  </div>
+</section>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" data-tab="tracks" aria-selected="true">Tracks</button>
+  <button role="tab" data-tab="stream">Stream</button>
+  <button role="tab" data-tab="pads">Pads</button>
+  <button role="tab" data-tab="tools">Tools</button>
+</nav>
+
+<main>
+  <section id="tab-tracks" role="tabpanel">
+    <div class="row">
+      <label class="button">＋ Upload songs<input type="file" id="upload" accept="audio/*" multiple hidden></label>
+      <input type="search" id="track-filter" placeholder="Filter…" aria-label="Filter tracks">
+    </div>
+    <p class="muted" id="upload-note"></p>
+    <ul class="list" id="tracks"></ul>
+    <h3>Queue</h3><ul class="list" id="queue"></ul>
+    <div class="row"><input id="playlist-name" placeholder="Playlist name" aria-label="Playlist name"><button id="playlist-save">Save queue</button></div>
+    <ul class="list" id="playlists"></ul>
+  </section>
+
+  <section id="tab-stream" role="tabpanel" hidden>
+    <h3>Share tab or device audio</h3>
+    <p class="muted">Chrome opens its picker: choose a tab and enable <b>Share tab audio</b>.</p>
+    <div class="row"><button id="share-tab">Share a tab</button><button id="share-device">Share device audio</button><button id="share-stop">Stop sharing</button></div>
+    <p id="share-status" class="muted">Not sharing.</p>
+    <h3>Direct audio link</h3>
+    <div class="row"><input id="link-url" type="url" placeholder="https://example.com/song.mp3" aria-label="Audio link"><button id="link-add">Add link</button></div>
+    <ul class="list" id="links"></ul>
+    <div class="card" id="allowance"></div>
+  </section>
+
+  <section id="tab-pads" role="tabpanel" hidden>
+    <p class="muted">Alt/Option + 1–8 plays a pad, Alt/Option + Esc mutes. Soundboard needs Studio or Unlimited.</p>
+    <div class="pads" id="pads"></div>
+    <div class="row">
+      <label class="button">＋ Add sounds<input type="file" id="pad-upload" accept="audio/*" multiple hidden></label>
+      <button id="open-recorder">Record / trim a clip</button>
+    </div>
+    <h3>Soundboard sets</h3>
+    <div class="row"><input id="set-name" placeholder="Set name" aria-label="Soundboard set name"><button id="set-save">Save set</button></div>
+    <ul class="list" id="sets"></ul>
+  </section>
+
+  <section id="tab-tools" role="tabpanel" hidden>
+    <details open><summary>Connection</summary>
+      <p id="conn-status" class="muted">Waiting for X…</p>
+      <label class="check"><input type="checkbox" id="auto-connect"> Connect automatically when one microphone channel is available</label>
+      <ul class="list" id="channels"></ul>
+      <div class="row"><button id="refresh">Refresh connection</button><button id="detach">Disconnect</button><button id="reconnect-mic">Reconnect microphone</button></div>
+      <div class="row"><button id="reload-x">Reload X</button></div>
+    </details>
+    <details><summary>Effects (Studio / Unlimited)</summary>
+      <label class="check"><input type="checkbox" id="duck"> Duck music while I talk</label>
+      <label>Duck amount <span id="v-duckDb"></span> dB <input type="range" id="s-duckDb" min="0" max="24" step="1"></label>
+      <label>Voice threshold <span id="v-threshold"></span> dB <input type="range" id="s-threshold" min="-60" max="-10" step="1"></label>
+      <label class="check"><input type="checkbox" id="gate"> Noise gate</label>
+      <label class="check"><input type="checkbox" id="compressor"> Compressor (limiter always on)</label>
+      <label>Low EQ <span id="v-low"></span> dB <input type="range" id="s-low" min="-12" max="12" step="1"></label>
+      <label>High EQ <span id="v-high"></span> dB <input type="range" id="s-high" min="-12" max="12" step="1"></label>
+      <label class="check"><input type="checkbox" id="monitor"> Headphone monitor (music & pads only)</label>
+    </details>
+    <details><summary>Account &amp; plans</summary>
+      <p id="plan-status">Free plan.</p>
+      <label for="license">License token</label>
+      <textarea id="license" rows="3" placeholder="Paste the license token from your NXT Wave account" spellcheck="false"></textarea>
+      <div class="row"><button id="license-apply">Apply</button><button id="license-clear">Remove</button></div>
+      <p class="muted">Device: <code id="device-hash"></code></p>
+      <p class="muted">Payments are not enabled in this beta.</p>
+    </details>
+    <details><summary>Diagnostics</summary>
+      <p class="muted">Contains audio/channel status and settings only — no audio. Review before sharing.</p>
+      <button id="diagnostics">Export diagnostics</button>
+    </details>
+  </section>
+</main>
+<footer id="status" role="status" aria-live="polite">Starting…</footer>
+<script src="protocol.js"></script><script src="pad-shortcuts.js"></script><script src="link-policy.js"></script>
+<script src="library.js"></script><script src="billing.js"></script><script src="deck.js"></script>
+</body></html>

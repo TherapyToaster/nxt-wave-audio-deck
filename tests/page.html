@@ -1,0 +1,15 @@
+<!doctype html><html><body><h1>Fake X Space</h1><script>
+window.bridgeLog=[];
+addEventListener('message',e=>{const m=e.data;if(m?.channel==='x-audio-deck:1'&&m.from==='bridge')bridgeLog.push({type:m.type,data:m.data&&typeof m.data==='object'?Object.fromEntries(Object.entries(m.data).map(([k,v])=>[k,v instanceof ArrayBuffer?'ArrayBuffer('+v.byteLength+')':v])):m.data});});
+window.startSpace=async()=>{
+  const s=await navigator.mediaDevices.getUserMedia({audio:true});window.micTrack=s.getAudioTracks()[0];
+  const a=new RTCPeerConnection(),b=new RTCPeerConnection();window.pcA=a;window.pcB=b;
+  a.onicecandidate=e=>e.candidate&&b.addIceCandidate(e.candidate);b.onicecandidate=e=>e.candidate&&a.addIceCandidate(e.candidate);
+  a.addTrack(micTrack,s);const o=await a.createOffer();await a.setLocalDescription(o);await b.setRemoteDescription(o);
+  const ans=await b.createAnswer();await b.setLocalDescription(ans);await a.setRemoteDescription(ans);
+  // Sandbox has no usable ICE candidates; negotiation (and replaceTrack) is real, connectionState is spoofed.
+  Object.defineProperty(a,'connectionState',{get:()=>'connected'});
+  return a.connectionState;
+};
+window.senderInfo=()=>{const t=pcA.getSenders()[0].track;return {isMic:t===micTrack,label:t.label,enabled:t.enabled};};
+</script></body></html>

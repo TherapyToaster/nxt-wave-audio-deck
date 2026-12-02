@@ -1,0 +1,13 @@
+NXT WAVE AUDIO DECK — BETA DATA HANDLING
+
+Uploaded songs, saved links, recordings, clipped WAV audio, playlists, soundboard assignments, soundboard sets, settings and device/session credentials are stored in this browser profile under the extension's identity. Audio files and captured recordings are not uploaded to the licensing server by this package. A different identity or profile has separate local storage. Removing the extension can remove its local data.
+
+The extension integrates with X pages to route the audio you choose into a supported outgoing microphone sender. Chrome's own prompts control microphone/capture access and selection of a tab, window or screen. The recorder records the selected audio tracks; it does not store video. Direct audio links request access to the selected audio website. Requests to those websites may be visible to their operators.
+
+Account access contacts audio.nxtwavelabs.com. The service processes your email address, device label, random installation credential, email-code requests, registered devices, access grants, streaming usage and account activity. Network information is processed for request limits and abuse prevention; normal server/proxy logs can contain network metadata. Resend delivers sign-in emails. Audio is not included in these account requests.
+
+The extension stores account sessions locally so you can stay signed in. Sign out to clear the active local account session. Local sign-out does not erase the server's account, installation associations or streaming usage. An owner can revoke grants or block account access. The beta does not provide an automatic account-deletion screen.
+
+Diagnostics are created only when you export them and contain audio/channel status and settings. Audio files are not included. No advertising or analytics integration has been added to this beta package. Capture and streaming depend on the permissions and source selected by the user.
+
+For beta questions or account-access changes, contact the person who invited you. The sending address used for login emails is not represented here as a monitored support inbox.

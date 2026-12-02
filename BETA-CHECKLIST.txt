@@ -1,0 +1,22 @@
+NXT WAVE AUDIO DECK — BETA TEST CHECKLIST
+
+Confirm version 0.9.1 and ID madaaadmeibbfcebefgpcdokcbnoncgi.
+Complete email sign-in in the extension and verify the account email under Devices.
+Verify Free access or redeem an approved team code and verify full access.
+Import a short song into Songs. Play, pause, seek, loop and stop it.
+Join a Space as a speaker and check microphone plus music with a separate listener.
+Check Mic only, Mic + music, Music only, volume changes, fade and emergency mute.
+Share a music tab with Share tab audio enabled. Stop sharing, then choose it again.
+Switch tabs during sharing and confirm reception with a listener.
+Watch the rolling allowance and recovery information on a limited account.
+Upload a short clip directly from Pads > Add sounds and assign a numbered pad.
+Try Option/Alt plus that pad number in the deck, on X and while minimized.
+Type in an X post and confirm typing does not trigger pads.
+Save a named soundboard, change assignments, load the saved set and confirm it restores.
+Record a short moment from a selected X tab, stop, trim, preview on headphones and save to a pad.
+Confirm Chrome's capture indicator stops after recording stops or the recorder closes.
+Move and minimize the deck, reload X and verify saved position and local files.
+On Free, confirm upload limits and soundboard gates; report any unexpected paid access.
+After updating the same beta folder, confirm the identifier and local library stay intact.
+
+Report the exact failing step, visible message, version, operating system, Chrome version and listener result. Include a diagnostic export only after reviewing it. Do not share owner keys, access codes, session credentials or private recordings.

@@ -1,0 +1,105 @@
+{
+  "manifest_version": 3,
+  "name": "NXT Wave Audio Deck Beta",
+  "version": "0.9.1",
+  "description": "Mix local audio files and your microphone into outgoing X web audio.",
+  "permissions": [
+    "unlimitedStorage",
+    "storage"
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "host_permissions": [
+    "https://x.com/*",
+    "https://www.x.com/*",
+    "https://mobile.x.com/*",
+    "https://twitter.com/*",
+    "https://www.twitter.com/*",
+    "https://mobile.twitter.com/*",
+    "https://audio.nxtwavelabs.com/*"
+  ],
+  "action": {
+    "default_title": "Open NXT Audio Deck Beta",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://www.x.com/*",
+        "https://mobile.x.com/*",
+        "https://twitter.com/*",
+        "https://www.twitter.com/*",
+        "https://mobile.twitter.com/*"
+      ],
+      "js": [
+        "main.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://www.x.com/*",
+        "https://mobile.x.com/*",
+        "https://twitter.com/*",
+        "https://www.twitter.com/*",
+        "https://mobile.twitter.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_end",
+      "world": "ISOLATED"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "ui/deck.html",
+        "ui/deck.css",
+        "ui/theme.css",
+        "ui/deck.js",
+        "ui/protocol.js",
+        "ui/pad-shortcuts.js",
+        "ui/link-policy.js",
+        "ui/library.js",
+        "ui/billing.js",
+        "ui/audio-clip.js",
+        "ui/brand-logo.svg",
+        "ui/recorder.html",
+        "ui/recorder.css",
+        "ui/recorder.js"
+      ],
+      "matches": [
+        "https://x.com/*",
+        "https://www.x.com/*",
+        "https://mobile.x.com/*",
+        "https://twitter.com/*",
+        "https://www.twitter.com/*",
+        "https://mobile.twitter.com/*"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'; connect-src https:"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwh3eHY6L48bbCIE2wWE95TnVpc5TW2sbWewZukmu4bMUrctKh7IKax8OntdQpCbVInkdwD3V6tugaMb14Nf/rg83lsipep6PvIyw7Wtps43986dh4yLOyVL3VqiLmfOH+FJjDaLE9R+ufbY+vlkp2iWQ6LgiFdds9JED1jlFE9am8+OIx5KTZlUv2veXydTLjS5a6qFXri9KAeUFMjJkXmW9GDkdDWmYeYwTlvocj5530piEquy846WBbOLNNBoo3H9qxRA8eJj9fKIha0OU3IP4fWoSitEtqL14eoCVakaVUHL0jB19F7AKUSaeHlBRr5ST+XOUIQMEUXufUB5xlQIDAQAB",
+  "minimum_chrome_version": "111",
+  "background": {
+    "service_worker": "background.js"
+  }
+}

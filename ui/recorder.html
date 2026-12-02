@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>NXT Recorder</title><link rel="stylesheet" href="recorder.css"></head>
+<body><main>
+<h1>Record / trim a clip</h1>
+<p class="muted">Choose the X Space tab in Chrome's picker and enable <b>Share tab audio</b>. Each take is limited to 2 minutes. Only audio is kept.</p>
+<div class="row"><button id="record">● Choose tab &amp; record</button><button id="stop" disabled>■ Stop</button>
+<label class="button ghost">Open a file<input type="file" id="file" accept="audio/*" hidden></label></div>
+<p id="rec-status" role="status" aria-live="polite" class="muted">Idle.</p>
+<canvas id="wave" width="480" height="110" aria-label="Waveform; drag to set start and end"></canvas>
+<div class="grid">
+  <label>Start (s)<input type="number" id="start" min="0" step="0.01" value="0"></label>
+  <label>End (s)<input type="number" id="end" min="0" step="0.01" value="0"></label>
+  <label>Start<input type="range" id="start-r" min="0" step="0.01" value="0"></label>
+  <label>End<input type="range" id="end-r" min="0" step="0.01" value="0"></label>
+</div>
+<div class="row"><button id="preview" disabled>▶ Preview (headphones)</button></div>
+<div class="row"><input id="name" placeholder="Clip name" aria-label="Clip name">
+<select id="pad" aria-label="Pad"><option value="">No pad</option></select><button id="save" disabled>Save to soundboard</button></div>
+</main>
+<script src="library.js"></script><script src="audio-clip.js"></script><script src="recorder.js"></script></body></html>
